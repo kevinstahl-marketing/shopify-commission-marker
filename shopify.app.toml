@@ -34,11 +34,11 @@ description = "Tracks products created by the Shopify app template for developme
   [product.metafields.app.demo_info.access]
   admin = "merchant_read_write"
 
-[product.metafields.app.comission_rule]
+[product.metafields.app.commission_rule]
 name = "Commission Rule"
 description = "A rule to set commissions for merchant"
-type = "json"
-
+type = "single_line_text_field"
+admin = "merchant_read_write"
 
 
 [metaobjects.app.example]
