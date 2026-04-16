@@ -1,19 +1,28 @@
 import "@shopify/ui-extensions/preact";
-import {render} from 'preact';
+import { render } from "preact";
+import { useCallback, useEffect, useState } from "preact/hooks";
 
-export default async () => {
+
+export default async() => {
   render(<Extension />, document.body);
 }
 
 function Extension() {
-  const {i18n, data, extension: {target}} = shopify;
-  console.log({data});
+  const {data} = shopify;
+  console.log(data);
+  const productId = data?.selected?.[0]?.id;
+  console.log(productId);
 
-  return (
-    <s-admin-block heading="My Block Extension">
-      <s-stack direction="block">
-        <s-text type="strong">{i18n.translate('welcome', {target})}</s-text>
-      </s-stack>
+  return(
+    <s-admin-block heading="Dank">
+      <s-text-field
+        label="Store Name"
+        value="Value"
+        placeholder = "Placeholder"
+      >
+        
+        
+      </s-text-field>
     </s-admin-block>
   );
 }
